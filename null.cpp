@@ -16,8 +16,37 @@ void Func(Test* test)
     test->show();
 }
 
+class Weapon
+{
+public:
+    void Use(){}
+};
+
+class Player
+{
+    std::shared_ptr<Weapon> weapon;
+public:
+    Player(std::shared_ptr<Weapon> weapon1) : weapon(std::move(weapon1))
+    {
+        std::cout << weapon.use_count() << std::endl;
+        std::cout << weapon1.use_count() << std::endl;
+    }
+    void Attack()
+    {
+        if (weapon) weapon->Use();
+    }
+};
+
+
+
+
 int main()
 {
-    Func(new Test());
-    Func(nullptr);
+    auto wp = std::make_shared<Weapon>();
+
+    // コピー(参照カウント +1)
+    Player p(wp);
+    // ムーブ(所有権を移動)
+    Player q(std::move(wp));
+    return 0;
 }
